@@ -1,16 +1,49 @@
 package org.example
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+//    val line  =readLine()
+//    if (line != null) {
+//        val parts = line.split(" ").mapNotNull { it.toIntOrNull() }
+//        if (parts.size >= 2) {
+//            val result = clockAngle(hour = parts[0], minute = parts[1])
+//            if (result % 1.0 == 0.0) {
+//                println(result.toInt())
+//            } else {
+//                print(result)
+//            }
+//        }
+//    }
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+    val line  =readLine()
+    if (line != null) {
+        val cleared = line
+            .replace("[", "")
+            .replace("]", "")
+            .replace("\"", "")
+            .replace("'", "")
+            .replace(",", "")
+        val fruit = cleared.split("").filter { it.isNotEmpty() }
+        println(sortFruit(fruit))
+    } else {
+        println(sortFruit(emptyList()))
     }
+}
+
+fun sortFruit(fruit: List<String>): Int {
+    var oranges = 0
+    var steps = 0
+    for (f in fruit) {
+        if (f == "o") oranges++
+        else steps += oranges
+    }
+
+    return steps
+}
+
+fun clockAngle(hour: Int, minute: Int): Double {
+    val hourAngle = 30 * (hour % 12) + 0.5 * minute
+    val minuteAngle = 6.0 * minute
+    val diff = if (hourAngle > minuteAngle) hourAngle - minuteAngle else minuteAngle - hourAngle
+
+    return if (diff > 180) 360 - diff else diff
 }
